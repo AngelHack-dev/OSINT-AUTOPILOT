@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:;">
+  <title>OSINT Autopilot</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="logo" id="brand-logo"></div>
+      <div class="title">OSINT Autopilot<small data-i18n-title>Open-source intelligence</small></div>
+    </div>
+    <button class="new-btn" id="btn-new"><span id="ic-new"></span><span data-i18n="new_investigation">Новое исследование</span></button>
+    <div class="search-wrap">
+      <span id="ic-search"></span>
+      <input id="hist-search" type="text" data-i18n-ph="search_history" placeholder="Поиск по истории…">
+    </div>
+    <div class="history-label" data-i18n="history">История</div>
+    <div id="history-list"></div>
+    <div class="sidebar-foot">
+      <button class="icon-btn" id="btn-settings" title="Настройки"><span id="ic-settings"></span></button>
+      <button class="icon-btn" id="btn-about" title="О приложении"><span id="ic-info"></span></button>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="btn-cmdk" title="Ctrl+K"><span id="ic-cmd"></span></button>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <section id="main">
+    <!-- EMPTY / LANDING -->
+    <div id="view-empty">
+      <div class="empty-inner">
+        <h1 data-i18n="hero_title">Один ввод — полная картина</h1>
+        <p class="sub" data-i18n="hero_sub">Введите никнейм, email, телефон, имя или домен — остальное приложение сделает само.</p>
+        <div id="entry-rows"></div>
+        <div class="entry-actions">
+          <button class="add-target" id="entry-add"><span id="ic-add"></span><span data-i18n="add_target">Добавить точку входа</span></button>
+          <button class="go" id="entry-go"><span data-i18n="run">Запустить</span><span id="ic-go"></span></button>
+        </div>
+        <div class="type-hint" id="type-hint"></div>
+        <div class="examples" id="examples"></div>
+      </div>
+    </div>
+
+    <!-- WORKSPACE -->
+    <div id="view-work" class="hidden">
+      <div class="work-head">
+        <div class="target-badge"><span class="dot" id="wh-dot"></span><span class="t" id="wh-target"></span><span class="ty" id="wh-type"></span></div>
+        <div class="spacer"></div>
+        <button class="hbtn" id="btn-rerun"><span id="ic-rerun"></span><span data-i18n="rerun">Перезапустить</span></button>
+        <button class="hbtn primary" id="btn-export"><span id="ic-export"></span><span data-i18n="export">Экспорт</span></button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="graph"><span data-i18n="tab_graph">Граф связей</span></button>
+        <button class="tab" data-tab="details"><span data-i18n="tab_details">Детали</span><span class="count" id="tab-details-count">0</span></button>
+        <button class="tab" data-tab="report"><span data-i18n="tab_report">Отчёт</span></button>
+        <button class="tab" data-tab="editor"><span data-i18n="tab_editor">Редактор графа</span></button>
+      </div>
+      <div class="tab-body">
+        <!-- GRAPH (also hosts live progress overlay) -->
+        <div class="tab-pane np" id="pane-graph">
+          <div class="graph-toolbar">
+            <button id="g-zin" title="Zoom in"><span id="ic-zin"></span></button>
+            <button id="g-zout" title="Zoom out"><span id="ic-zout"></span></button>
+            <button id="g-fit" title="Fit"><span id="ic-fit"></span></button>
+            <div class="sep"></div>
+            <button id="g-shot" title="Скриншот графа"><span id="ic-shot"></span></button>
+          </div>
+          <div class="graph-hint" id="graph-hint"></div>
+          <canvas id="graph-canvas"></canvas>
+          <div class="graph-legend" id="graph-legend"></div>
+        </div>
+        <!-- GRAPH EDITOR -->
+        <div class="tab-pane np hidden" id="pane-editor">
+          <div class="editor-toolbar" id="editor-toolbar">
+            <button class="ed-btn" id="ed-add-node"><span class="ed-ico" id="ed-ic-node"></span><span data-i18n="ed_add_node">Добавить узел</span></button>
+            <button class="ed-btn" id="ed-add-note"><span class="ed-ico" id="ed-ic-note"></span><span data-i18n="ed_add_note">Заметка-стикер</span></button>
+            <div class="ed-sep"></div>
+            <button class="ed-btn" id="ed-connect" data-on="false"><span class="ed-ico" id="ed-ic-connect"></span><span data-i18n="ed_connect">Соединить</span></button>
+            <button class="ed-btn" id="ed-delete" data-on="false"><span class="ed-ico" id="ed-ic-del"></span><span data-i18n="ed_delete">Удалить</span></button>
+            <div class="ed-sep"></div>
+            <span class="ed-hint" id="ed-hint"></span>
+          </div>
+          <canvas id="editor-canvas"></canvas>
+        </div>
+        <!-- DETAILS (modules + tables) -->
+        <div class="tab-pane hidden" id="pane-details">
+          <div class="progress-wrap" id="progress-wrap"></div>
+          <div class="details-wrap" id="details-wrap"></div>
+        </div>
+        <!-- REPORT -->
+        <div class="tab-pane hidden" id="pane-report">
+          <div class="details-wrap" id="report-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="view-settings" class="hidden"></div>
+
+    <!-- RIGHT PANEL -->
+    <div id="right">
+      <div class="right-head">
+        <div class="rh-ico" id="right-ico"></div>
+        <div class="rh-title"><b id="right-title"></b><span id="right-sub"></span></div>
+        <button class="icon-btn" id="right-close"><span id="ic-close"></span></button>
+      </div>
+      <div class="right-body" id="right-body"></div>
+      <div class="right-actions" id="right-actions"></div>
+    </div>
+  </section>
+</div>
+
+<div id="app-footer">© 2026 AngelHack &amp; AngelCode</div>
+<div id="overlay-root"></div>
+<div id="toasts"></div>
+
+<script src="js/icons.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/detect.js"></script>
+<script src="js/platforms.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/report.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

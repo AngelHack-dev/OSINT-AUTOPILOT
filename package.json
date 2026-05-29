@@ -1,0 +1,49 @@
+{
+  "name": "osint-autopilot",
+  "productName": "OSINT Autopilot",
+  "version": "1.0.0",
+  "description": "Professional open-source intelligence (OSINT) reconnaissance desktop tool.",
+  "author": "OSINT Autopilot",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder --win --x64",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.osint.autopilot",
+    "productName": "OSINT Autopilot",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "OSINT Autopilot"
+    },
+    "portable": {
+      "artifactName": "OSINT-Autopilot-Portable-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

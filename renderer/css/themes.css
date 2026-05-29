@@ -1,0 +1,235 @@
+/* ============================================================
+   OSINT Autopilot — Theme tokens
+   8 fully-designed themes. Applied instantly via [data-theme].
+   ============================================================ */
+
+:root {
+  /* density (overridden by [data-density]) */
+  --row-h: 34px;
+  --pad: 16px;
+  --pad-sm: 10px;
+  --gap: 12px;
+  --fs: 13.5px;
+  --fs-sm: 12px;
+  --fs-lg: 15px;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --sidebar-w: 290px;
+  --right-w: 360px;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, "Roboto Mono", monospace;
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --dur: .18s;
+}
+
+[data-density="compact"] {
+  --row-h: 28px;
+  --pad: 11px;
+  --pad-sm: 7px;
+  --gap: 8px;
+  --fs: 12.5px;
+  --fs-sm: 11px;
+  --fs-lg: 14px;
+}
+
+/* ---------- 1. Dark Neutral (default) ---------- */
+[data-theme="dark"] {
+  --bg: #15171c;
+  --bg-2: #1b1e25;
+  --bg-3: #20242c;
+  --panel: #181b21;
+  --elev: #232830;
+  --border: #2b313b;
+  --border-soft: #242a33;
+  --text: #e7eaf0;
+  --text-2: #a7afbd;
+  --text-3: #6f7785;
+  --accent: #5b8cff;
+  --accent-2: #7aa2ff;
+  --accent-ghost: rgba(91, 140, 255, .14);
+  --ok: #46c98b;
+  --warn: #e6b350;
+  --err: #ef6f6f;
+  --info: #59b0d6;
+  --priv: #b07ad6;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+  --grid: rgba(255,255,255,.025);
+  color-scheme: dark;
+}
+
+/* ---------- 2. Light Neutral ---------- */
+[data-theme="light"] {
+  --bg: #f4f5f7;
+  --bg-2: #eceef1;
+  --bg-3: #e3e6ea;
+  --panel: #ffffff;
+  --elev: #ffffff;
+  --border: #d9dde3;
+  --border-soft: #e6e9ee;
+  --text: #1a1d23;
+  --text-2: #545b67;
+  --text-3: #8b929e;
+  --accent: #2f6bff;
+  --accent-2: #1f57e6;
+  --accent-ghost: rgba(47, 107, 255, .10);
+  --ok: #1f9d5e;
+  --warn: #c7891b;
+  --err: #d64545;
+  --info: #2785ad;
+  --priv: #8b4fc7;
+  --shadow: 0 10px 30px rgba(20,30,60,.12);
+  --grid: rgba(0,0,0,.03);
+  color-scheme: light;
+}
+
+/* ---------- 3. Deep Ocean (dark blue) ---------- */
+[data-theme="ocean"] {
+  --bg: #0c1622;
+  --bg-2: #101e2e;
+  --bg-3: #142639;
+  --panel: #0e1b29;
+  --elev: #16293c;
+  --border: #1f3950;
+  --border-soft: #18304a;
+  --text: #dceaf6;
+  --text-2: #93b1c9;
+  --text-3: #5d7d97;
+  --accent: #36c5d8;
+  --accent-2: #5fd9e8;
+  --accent-ghost: rgba(54, 197, 216, .15);
+  --ok: #3fcf9e;
+  --warn: #e3b964;
+  --err: #ef7a85;
+  --info: #58b8e0;
+  --priv: #8ea2f0;
+  --shadow: 0 10px 34px rgba(0,10,25,.55);
+  --grid: rgba(120,200,255,.035);
+  color-scheme: dark;
+}
+
+/* ---------- 4. Terminal Green ---------- */
+[data-theme="forest"] {
+  --bg: #0d1410;
+  --bg-2: #111a14;
+  --bg-3: #15211a;
+  --panel: #0f1712;
+  --elev: #18241c;
+  --border: #1f3326;
+  --border-soft: #1a2b20;
+  --text: #dcefe0;
+  --text-2: #92b89c;
+  --text-3: #5f8169;
+  --accent: #4fd57e;
+  --accent-2: #74e29b;
+  --accent-ghost: rgba(79, 213, 126, .14);
+  --ok: #5fd98b;
+  --warn: #d8c25f;
+  --err: #e87f7f;
+  --info: #58c4c0;
+  --priv: #9bd16f;
+  --shadow: 0 10px 30px rgba(0,15,5,.5);
+  --grid: rgba(120,255,160,.03);
+  color-scheme: dark;
+}
+
+/* ---------- 5. Deep Violet ---------- */
+[data-theme="violet"] {
+  --bg: #16121f;
+  --bg-2: #1c1729;
+  --bg-3: #221b32;
+  --panel: #181323;
+  --elev: #261d39;
+  --border: #322549;
+  --border-soft: #2a2040;
+  --text: #ece6f6;
+  --text-2: #b1a4c9;
+  --text-3: #7e7099;
+  --accent: #a07bff;
+  --accent-2: #b89bff;
+  --accent-ghost: rgba(160, 123, 255, .16);
+  --ok: #5fd2a8;
+  --warn: #e3b964;
+  --err: #ef7a9a;
+  --info: #6fb6e6;
+  --priv: #d07ad6;
+  --shadow: 0 10px 34px rgba(10,0,25,.55);
+  --grid: rgba(180,140,255,.035);
+  color-scheme: dark;
+}
+
+/* ---------- 6. Sepia / Warm Dark ---------- */
+[data-theme="sepia"] {
+  --bg: #1e1813;
+  --bg-2: #261e17;
+  --bg-3: #2e251c;
+  --panel: #221b14;
+  --elev: #322619;
+  --border: #3d3020;
+  --border-soft: #33291c;
+  --text: #f0e6d6;
+  --text-2: #c2ad92;
+  --text-3: #8f7c63;
+  --accent: #d99a4e;
+  --accent-2: #e8b56e;
+  --accent-ghost: rgba(217, 154, 78, .15);
+  --ok: #a9c46b;
+  --warn: #e0b259;
+  --err: #e08566;
+  --info: #d0a36a;
+  --priv: #c98fb0;
+  --shadow: 0 10px 30px rgba(20,10,0,.5);
+  --grid: rgba(255,210,150,.035);
+  color-scheme: dark;
+}
+
+/* ---------- 7. High Contrast (accessibility) ---------- */
+[data-theme="contrast"] {
+  --bg: #000000;
+  --bg-2: #0a0a0a;
+  --bg-3: #121212;
+  --panel: #000000;
+  --elev: #1a1a1a;
+  --border: #4d4d4d;
+  --border-soft: #383838;
+  --text: #ffffff;
+  --text-2: #e6e6e6;
+  --text-3: #b8b8b8;
+  --accent: #ffd400;
+  --accent-2: #ffe24d;
+  --accent-ghost: rgba(255, 212, 0, .18);
+  --ok: #2bff88;
+  --warn: #ffb000;
+  --err: #ff5b5b;
+  --info: #38c6ff;
+  --priv: #d98cff;
+  --shadow: 0 0 0 1px #4d4d4d;
+  --grid: rgba(255,255,255,.06);
+  color-scheme: dark;
+}
+
+/* ---------- 8. Author's theme: "Aurora" (slate + teal/magenta) ---------- */
+[data-theme="aurora"] {
+  --bg: #101319;
+  --bg-2: #151a23;
+  --bg-3: #1a212d;
+  --panel: #131820;
+  --elev: #1d2632;
+  --border: #28323f;
+  --border-soft: #222b37;
+  --text: #e9f0f5;
+  --text-2: #9fb0c2;
+  --text-3: #66788c;
+  --accent: #2dd4bf;
+  --accent-2: #58e6d3;
+  --accent-ghost: rgba(45, 212, 191, .14);
+  --ok: #34d399;
+  --warn: #fbbf6b;
+  --err: #fb7185;
+  --info: #38bdf8;
+  --priv: #e879f9;
+  --shadow: 0 12px 36px rgba(0,5,15,.5);
+  --grid: rgba(80,220,200,.035);
+  color-scheme: dark;
+}
